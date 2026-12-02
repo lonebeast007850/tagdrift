@@ -1,0 +1,30 @@
+{
+  "name": "tagdrift",
+  "version": "1.0.0",
+  "description": "TagDrift — Automated Silent Revenue-Killer, Tracking Pixel & Google Consent Mode v2 Drift Monitor (SaaS + Free SEO Tools + MCP Server)",
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "mcp": "tsx src/mcp/server.ts",
+    "mcp:dist": "node dist/mcp/server.js",
+    "test": "tsc && node --test tests/*.test.ts"
+  },
+  "dependencies": {
+    "@hono/node-server": "^1.14.1",
+    "@modelcontextprotocol/sdk": "^1.12.1",
+    "hono": "^4.7.10",
+    "playwright-core": "^1.52.0",
+    "stripe": "^18.1.0",
+    "zod": "^3.24.4"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.3",
+    "tsx": "^4.19.4",
+    "typescript": "^5.8.3"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  }
+}

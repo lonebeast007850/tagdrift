@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: tagdrift
+    runtime: docker
+    dockerfilePath: ./Dockerfile.free
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: "10000"
+      - key: DATABASE_PATH
+        value: /tmp/tagdrift/tagdrift.sqlite
+      - key: ENABLE_SCHEDULER
+        value: "true"
+      - key: ADMIN_SECRET
+        generateValue: true
