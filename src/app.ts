@@ -264,8 +264,9 @@ function isAuthorizedAdmin(c: Context): { ok: boolean; querySuffix: string } {
 export function createApp(customAppUrl?: string): Hono {
   const app = new Hono();
   const getAppUrl = (cUrl?: string): string => {
-    if (customAppUrl) return customAppUrl;
-    if (process.env.APP_URL) return process.env.APP_URL;
+    if (customAppUrl) return customAppUrl.replace(/\/$/, '');
+    if (process.env.APP_URL) return process.env.APP_URL.trim().replace(/\/$/, '');
+    if (process.env.RENDER_EXTERNAL_URL) return process.env.RENDER_EXTERNAL_URL.trim().replace(/\/$/, '');
     if (process.env.SPACE_HOST) return `https://${process.env.SPACE_HOST}`;
     if (cUrl) {
       try {

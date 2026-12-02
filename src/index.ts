@@ -17,11 +17,15 @@ if (fs.existsSync(envPath) && typeof process.loadEnvFile === 'function') {
 }
 
 const port = Number(process.env.PORT ?? 3456);
-const appUrl = process.env.APP_URL ?? `http://localhost:${port}`;
+const explicitAppUrl =
+  process.env.APP_URL?.trim().replace(/\/$/, '') ||
+  process.env.RENDER_EXTERNAL_URL?.trim().replace(/\/$/, '') ||
+  (process.env.SPACE_HOST ? `https://${process.env.SPACE_HOST}` : undefined);
+const appUrl = explicitAppUrl ?? `http://localhost:${port}`;
 
 // Initialize SQLite database & recurring monitor scheduler
 getDb();
-const app = createApp(appUrl);
+const app = createApp(explicitAppUrl);
 startMonitorScheduler(appUrl);
 
 const browserExe = detectLocalBrowserExecutable();
