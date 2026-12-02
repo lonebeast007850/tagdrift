@@ -1,0 +1,23 @@
+name: Uptime Health Check & Keep Warm
+
+on:
+  schedule:
+    # Runs every 14 minutes to verify /api/health and keep Render Free Tier responsive for crawlers & users
+    - cron: '*/14 * * * *'
+  workflow_dispatch:
+
+jobs:
+  health-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Check TagDrift /api/health
+        run: |
+          STATUS=$(curl -sS --max-time 60 -o /tmp/health.json -w "%{http_code}" https://tagdrift.onrender.com/api/health)
+          echo "HTTP Status: $STATUS"
+          cat /tmp/health.json
+          echo ""
+          if [ "$STATUS" != "200" ]; then
+            echo "Health check failed with status $STATUS"
+            exit 1
+          fi

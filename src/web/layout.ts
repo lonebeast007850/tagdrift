@@ -33,6 +33,8 @@ export function renderLayout(opts: LayoutOptions): string {
   const sponsorEnabled = process.env.SPONSOR_ENABLED === 'true';
   const sponsorText = process.env.SPONSOR_TEXT || 'Sponsor TagDrift — Reach developers, Shopify owners & ad-ops teams.';
   const sponsorUrl = process.env.SPONSOR_URL || '/#community';
+  const googleVerify = process.env.GOOGLE_SITE_VERIFICATION?.trim();
+  const bingVerify = process.env.BING_SITE_VERIFICATION?.trim();
 
   return `<!DOCTYPE html>
 <html lang="en">
@@ -41,6 +43,8 @@ export function renderLayout(opts: LayoutOptions): string {
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>${escapeHtml(opts.title)}</title>
   <meta name="description" content="${escapeHtml(opts.description)}" />
+  ${googleVerify ? `<meta name="google-site-verification" content="${escapeHtml(googleVerify)}" />` : ''}
+  ${bingVerify ? `<meta name="msvalidate.01" content="${escapeHtml(bingVerify)}" />` : ''}
   ${opts.noIndex ? '<meta name="robots" content="noindex, nofollow" />' : ''}
   <link rel="canonical" href="${escapeHtml(canonicalUrl)}" />
   <meta property="og:type" content="website" />
